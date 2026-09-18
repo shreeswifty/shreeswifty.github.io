@@ -3,9 +3,9 @@
 <html lang="en">
   <head>
     <meta charset="utf-8">
-    <title>patrick_pagano</title>
+    <title>Patrick Pagano | Media, Sound & Interactive Design</title>
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <meta name="description" content="">
+    <meta name="description" content="Patrick Pagano — educator, media artist, sound designer, projection designer, and interactive media researcher.">
     <meta name="author" content="">
 
     <link href="bootstrap.css" rel="stylesheet">
@@ -258,6 +258,59 @@
     }
     #graph { display: block; position: absolute; overflow: visible; }
     #graph .node-label { font: 11px sans-serif; }
+
+    /* 2026 responsive/navigation repair */
+    *, *:before, *:after { box-sizing: border-box; }
+    img { max-width: 100%; height: auto; }
+    .navbar-wrapper { width: 100%; }
+    .navbar .brand { white-space: nowrap; }
+    .navbar .btn-navbar { cursor: pointer; }
+    .nav-collapse { overflow: visible; }
+    .dropdown-menu a { min-height: 44px; }
+
+    @media (max-width: 979px) {
+      body { padding-left: 0; padding-right: 0; }
+      .navbar-wrapper { position: relative; margin: 0; top: auto; }
+      .navbar-wrapper > .container { width: 100%; }
+      .navbar-inner { margin: 0 !important; border-radius: 0; padding-left: 16px; padding-right: 16px; }
+      .navbar .btn-navbar { display: block; }
+      .nav-collapse { display: none; clear: both; width: 100%; }
+      .nav-collapse.is-open { display: block !important; height: auto !important; overflow: visible !important; }
+      .navbar .nav { float: none; margin: 8px 0 12px; width: 100%; }
+      .navbar .nav > li { float: none; width: 100%; }
+      .navbar .nav > li > a { display: block; padding: 13px 12px; }
+      .navbar .nav .dropdown-menu {
+        position: static; float: none; display: none; width: auto; margin: 0 0 8px;
+        border: 0; border-radius: 0; box-shadow: none; background: rgba(255,255,255,.06);
+      }
+      .navbar .nav .dropdown.open > .dropdown-menu { display: block; }
+      .navbar .nav .dropdown-menu > li > a { padding: 12px 20px; white-space: normal; }
+      .carousel { margin-top: 0; }
+      #graph { position: relative; width: 100% !important; height: auto !important; overflow: hidden; }
+      #_ctx { display: block; width: 100% !important; height: auto !important; }
+    }
+
+    @media (max-width: 767px) {
+      .container.marketing { padding-left: 18px; padding-right: 18px; }
+      .carousel { margin-left: 0; margin-right: 0; }
+      .carousel .item { height: 320px; }
+      .carousel img { width: 100%; height: 320px; object-fit: cover; }
+      .carousel-caption { width: auto; padding: 0 56px; margin-top: 90px; }
+      .carousel-control { font-size: 72px; width: 44px; }
+      .marketing [class*="span"] { width: 100%; margin-left: 0; text-align: center; }
+      .featurette-image.pull-left, .featurette-image.pull-right { max-width: 55%; }
+      .featurette-heading { overflow-wrap: anywhere; }
+    }
+
+    @media (max-width: 480px) {
+      .navbar .brand { font-size: 15px; padding-left: 10px; }
+      .carousel .item, .carousel img { height: 280px; }
+      .carousel-caption { padding: 0 44px; margin-top: 72px; }
+      .carousel-caption h1 { font-size: 28px; }
+      .carousel-caption .lead { font-size: 15px; line-height: 1.35; }
+      .carousel-caption .btn { font-size: 16px; }
+      .featurette-heading { font-size: 28px; }
+    }
     </style>
 
     <!-- HTML5 shim, for IE6-8 support of HTML5 elements -->
@@ -285,23 +338,23 @@
         <div class="navbar navbar-inverse">
           <div class="navbar-inner">
             <!-- Responsive Navbar Part 1: Button for triggering responsive navbar (not covered in tutorial). Include responsive CSS to utilize. -->
-            <button type="button" class="btn btn-navbar" data-toggle="collapse" data-target=".nav-collapse">
+            <button type="button" class="btn btn-navbar" id="site-menu-toggle" data-toggle="collapse" data-target="#site-nav" aria-controls="site-nav" aria-expanded="false" aria-label="Toggle navigation">
               <span class="icon-bar"></span>
               <span class="icon-bar"></span>
               <span class="icon-bar"></span>
             </button>
             <a class="brand" href="#">shreeswifty</a>
             <!-- Responsive Navbar Part 2: Place all navbar contents you want collapsed withing .navbar-collapse.collapse. -->
-            <div class="nav-collapse collapse">
+            <div class="nav-collapse collapse" id="site-nav">
               <ul class="nav">
                 <li><a href="https://patrickrpagano.wordpress.com">Educator</a></li>
                 <li><a href="UPL_pagano.pdf">Projection Designer</a></li>
                 <!-- Read about Bootstrap dropdowns at http://twbs.github.com/bootstrap/javascript.html#dropdowns -->
                 <li class="dropdown">
-                  <a href="#" class="dropdown-toggle" data-toggle="dropdown">Portfolios<b class="caret"></b></a>
+                  <a href="#" class="dropdown-toggle" data-toggle="dropdown" aria-haspopup="true" aria-expanded="false">Portfolios <b class="caret"></b></a>
                   <ul class="dropdown-menu">
                     <li><a href="https://soundcloud.com/shreeswifty">Sound Design</a></li>
-                    <li><a href="http://digitalprojectiondesign.blogspot.com/">Graphics Research</a></li>
+                    <li><a href="https://digitalprojectiondesign.blogspot.com/">Graphics Research</a></li>
                     <li><a href="http://plaza.ufl.edu/bigswift/">Projections for Theatre</a></li>
                     <li><a href="https://vimeo.com/user15865380">Installation</a></li>
                     <li class="divider"></li>
@@ -309,7 +362,7 @@
                     <li><a href="https://www.flickr.com/people/shreeswifty/">Still Portfolio</a></li>
                     <li><a href="https://patrickrpagano.wordpress.com/projection-design-2010/">AVCLUB:Projection Design</a></li>
                     <li><a href="https://www.flickr.com/photos/88028060@N00/">Student Work</a></li>
-                    <li><a href="http://shreeswifty-archipelago.tumblr.com/">Media Posts on Tumblr</a></li>
+                    <li><a href="https://shreeswifty-archipelago.tumblr.com/">Media Posts on Tumblr</a></li>
                     <li><a href="https://patrickrpagano.wordpress.com/curriculum-vitae/">CV</a></li>
                   </ul>
                 </li>
@@ -353,7 +406,7 @@
             <div class="carousel-caption">
               <h1>magic.</h1>
               <p class="lead">"Any sufficiently advanced technology is indistinguishable from magic." --Arthur C. Clarke</p>
-              <a class="btn btn-large btn-primary" href="http://shreeswifty-archipelago.tumblr.com/">check_it</a>
+              <a class="btn btn-large btn-primary" href="https://shreeswifty-archipelago.tumblr.com/">check_it</a>
             </div>
           </div>
         </div>
@@ -383,25 +436,25 @@
       <!-- Three columns of text below the carousel -->
       <div class="row">
         <div class="span3">
-          <img class="img-circle" src="howard.png" data-src="holder.js/140x140">
+          <img class="img-circle" src="howard.png" data-src="holder.js/140x140" alt="Howard Community College">
           <h2>education <span class="muted">EDU</span></h2>
           <p>Associate Professor Entertainment Technology & AVMP Coordinator at Howard Community College</p>
           <p><a class="btn" href="avmp.html">View details &raquo;</a></p>
         </div><!-- /.span4 -->
         <div class="span3">
-          <img class="img-circle" src="pd.png" data-src="holder.js/140x140">
+          <img class="img-circle" src="pd.png" data-src="holder.js/140x140" alt="Pure Data research">
           <h2>research <span class="muted">RES</span></h2>
           <p>Forthcoming Book-"Share the Patch-25 years of Pure Data"</p>
           <p><a class="btn" href="https://www.patreon.com/shreeswifty">View details &raquo;</a></p>
         </div><!-- /.span4 -->
         <div class="span3">
-          <img class="img-circle" src="b1.png" data-src="holder.js/140x140">
+          <img class="img-circle" src="b1.png" data-src="holder.js/140x140" alt="Pisound interactive media work">
           <h2>pisound <span class="muted">WAV</span></h2>
           <p>Interactive Media & Projection Design Demos & Research for Education, Training and Performing Arts</p>
           <p><a class="btn" href="http://blokas.io">View details &raquo;</a></p>
         </div><!-- /.span4 -->
         <div class="span3">
-          <img class="img-circle" src="org.png" data-src="img/org.jpg">
+          <img class="img-circle" src="org.png" data-src="img/org.jpg" alt="Organelle audio platform">
           <h2>organelle <span class="muted">BLU</span></h2>
           <p>Premium audio patches for every operating system + Critter & Guitari's "Organelle" </p>
           <p><a class="btn" href="https://www.critterandguitari.com/">View details &raquo;</a></p>
@@ -418,7 +471,7 @@
       <hr class="featurette-divider">
 
       <div class="featurette">
-        <img class="featurette-image pull-right" src="ph.png">
+        <img class="featurette-image pull-right" src="ph.png" alt="Interactive media work">
         <h2 class="featurette-heading">interactive_media. <span class="muted">IXD</span></h2>
         <p class="lead"> Media Solutions, Artificial Intelligence, Embedded Systems, Digital Signal Processing, Live Performance Design, Virtual Reality, Augmented Reality, Media Production and Games</p>
 
@@ -431,6 +484,64 @@
 
     </div><!-- /.container -->
 
+
+    <script>
+      // Dependency-light mobile navigation fallback. This keeps the menu usable
+      // even when the legacy Bootstrap 2 collapse/dropdown plug-ins fail on a phone.
+      (function () {
+        var toggle = document.getElementById('site-menu-toggle');
+        var nav = document.getElementById('site-nav');
+        var dropdownToggle = nav ? nav.querySelector('.dropdown-toggle') : null;
+        var dropdown = dropdownToggle ? dropdownToggle.parentNode : null;
+
+        function mobileMode() { return window.innerWidth <= 979; }
+        function closeMenu() {
+          if (!nav || !toggle) return;
+          nav.classList.remove('is-open');
+          toggle.setAttribute('aria-expanded', 'false');
+          if (dropdown) dropdown.classList.remove('open');
+          if (dropdownToggle) dropdownToggle.setAttribute('aria-expanded', 'false');
+        }
+
+        if (toggle && nav) {
+          toggle.addEventListener('click', function (event) {
+            if (!mobileMode()) return;
+            event.preventDefault();
+            event.stopPropagation();
+            var open = nav.classList.toggle('is-open');
+            toggle.setAttribute('aria-expanded', open ? 'true' : 'false');
+          });
+        }
+
+        if (dropdownToggle && dropdown) {
+          dropdownToggle.addEventListener('click', function (event) {
+            if (!mobileMode()) return;
+            event.preventDefault();
+            event.stopPropagation();
+            var open = dropdown.classList.toggle('open');
+            dropdownToggle.setAttribute('aria-expanded', open ? 'true' : 'false');
+          });
+        }
+
+        if (nav) {
+          nav.addEventListener('click', function (event) {
+            if (mobileMode() && event.target.closest('a') && !event.target.closest('.dropdown-toggle')) closeMenu();
+          });
+        }
+
+        document.addEventListener('click', function (event) {
+          if (mobileMode() && nav && toggle && !nav.contains(event.target) && !toggle.contains(event.target)) closeMenu();
+        });
+
+        window.addEventListener('resize', function () {
+          if (!mobileMode()) {
+            nav && nav.classList.remove('is-open');
+            toggle && toggle.setAttribute('aria-expanded', 'false');
+            dropdown && dropdown.classList.remove('open');
+          }
+        });
+      }());
+    </script>
 
     <script src="jquery-slim.min.js"></script>
     <script src="transition.js"></script>
